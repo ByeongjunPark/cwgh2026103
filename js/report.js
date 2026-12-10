@@ -37,10 +37,10 @@ function buildReportSchema() {
     ["⑤ 앞으로의 진로 계획 및 실천 과제", "자신의 진로를 위해 앞으로 더 알아보고 싶은 내용이나 준비해야 할 역량은 무엇인가요? 2학년에서 실천하고 싶은 활동이나 학습 계획을 작성하세요."]
   ];
 
-  const activityGroups = (prefix, qs, label) => [1, 2, 3].map(n => ({
-    title: `${label} 활동 ${n}${n === 3 ? " (선택)" : ""}`,
+  const activityGroups = (prefix, qs, label) => [1, 2].map(n => ({
+    title: `${label} 활동 ${n}`,
     fields: [
-      { key: `${prefix}${n}_name`, label: "활동명", type: "text", placeholder: "예) 학급 1인 1역할, 학급회의 ..." },
+      { key: `${prefix}${n}_name`, label: "활동명", type: "text", placeholder: prefix === "a" ? "예) 학급 1인 1역할, 학급회의, 체육한마당 ..." : "예) 진로 특강, 학과 탐색 활동, 진로검사 ..." },
       ...qs.map((q, i) => ({ key: `${prefix}${n}_q${i + 1}`, label: q[0], hint: q[1], type: "textarea", rows: 3 }))
     ]
   }));
@@ -48,56 +48,51 @@ function buildReportSchema() {
   return [
     {
       id: "a",
+      step: 0,
       title: "Ⅰ. 자율·자치활동",
-      intro: "자율·자치활동은 자신의 삶을 주도적으로 개척하고 공동체의 문제를 해결하는 경험을 통해 자기주도성과 민주시민성을 기르는 활동입니다. 아래 활동 중 자신에게 의미 있었던 활동을 2~3개 선택하여 작성하세요. ①~⑤의 내용이 하나의 구체적인 사례로 이어지도록 써 주세요.",
-      list: [
-        "학급 및 학교 자치활동, 학급 임원 및 1인 1역할",
-        "학급특색활동 및 주제 탐구 활동",
-        "학급회의, 토의·토론, 관계 형성 및 소통 활동",
-        "학교폭력 예방, 생명존중, 장애인식 개선, 다문화 이해, 환경·생태교육, 민주시민교육, 안전교육 등 각종 교육활동",
-        "체육한마당, 스포츠리그, 학교축제, 학생회 활동",
-        "프로젝트형 봉사활동 및 기타 자발적인 실천 활동"
-      ],
+      intro: "자율·자치활동은 자신의 삶을 주도적으로 개척하고 공동체의 문제를 해결하는 경험을 통해 자기주도성과 민주시민성을 기르는 활동입니다. 위 '적을 수 있는 활동' 중 자신에게 의미 있었던 활동 2개를 골라 작성하세요. ①~⑤의 내용이 하나의 구체적인 사례로 이어지도록 써 주세요.",
       groups: [
         ...activityGroups("a", autonomyQs, "1. 활동 사례 기록 -"),
         {
           title: "2. 추가적인 활동 및 자발적인 실천",
           fields: [{
             key: "a_extra", label: "활동명 및 구체적인 실천 내용", type: "textarea", rows: 4,
-            hint: "학교에서 정해 준 활동 외에 관심을 가지고 추가로 실천한 활동 · 활동을 더 발전시키기 위해 스스로 찾아본 내용이나 추가로 수행한 활동 · 공동체의 문제를 해결하기 위해 자발적으로 제안하거나 실천한 일 · 교과에서 배운 지식이나 기술을 실제 생활에 적용한 경험 · 다른 사람에게 도움을 주거나 자신의 재능을 나눈 경험"
+            hint: "학교에서 정해 준 활동 외에 학교생활 속에서 관심을 가지고 추가로 실천한 활동 · 활동을 더 발전시키기 위해 스스로 찾아본 내용이나 추가로 수행한 활동 · 공동체의 문제를 해결하기 위해 자발적으로 제안하거나 실천한 일 · 교과에서 배운 지식이나 기술을 실제 생활에 적용한 경험 · 다른 사람에게 도움을 주거나 자신의 재능을 나눈 경험"
           }]
         }
       ]
     },
     {
       id: "c",
+      step: 1,
       title: "Ⅱ. 진로활동",
       intro: "진로활동은 자신의 흥미, 적성, 소질과 가치관을 이해하고 다양한 진로 정보를 탐색하여 자신의 미래를 설계하고 실천하는 활동입니다.",
       groups: [
         {
           title: "1. 자신의 진로에 대한 이해",
           fields: [
-            { key: "c_field", label: "① 현재 관심 있는 진로 분야 또는 직업", type: "text", hint: "희망하는 진로가 있다면 작성하고, 아직 정하지 못했다면 관심 있는 분야나 탐색 중인 진로를 작성하세요." },
-            { key: "c_strength", label: "② 자신의 흥미, 적성, 강점 및 가치관", type: "textarea", rows: 4, hint: "자신이 좋아하거나 잘하는 것은 무엇인가요? 어떤 일을 할 때 흥미와 보람을 느끼나요? 자신이 중요하게 생각하는 직업적 가치나 삶의 방향은 무엇인가요?" }
+            { key: "c_field", label: "① 현재 관심 있는 진로 분야 또는 직업", type: "text", hint: "희망하는 진로가 있다면 작성하고, 아직 정하지 못했다면 관심 있는 분야를 쓰거나 '진로탐색 중'이라고 써도 됩니다." },
+            { key: "c_strength", label: "② 자신의 흥미, 적성, 강점 및 가치관", type: "textarea", rows: 4, hint: "자신이 좋아하거나 잘하는 것은 무엇인가요? 어떤 일을 할 때 흥미와 보람을 느끼나요? 진로검사나 진로상담을 통해 알게 된 점이 있다면 함께 쓰세요. 자신이 중요하게 생각하는 직업적 가치나 삶의 방향은 무엇인가요?" }
           ]
         },
         {
           title: "2. 진로 탐색 및 체험활동",
-          note: "학급특색활동에서 진로활동, 비교과체험 또는 과학중점행사, 진로독서 등 진로 탐색 과정에서 의미 있었던 활동을 2~3개 선택하여 작성하세요.",
+          note: "학급특색활동의 진로활동, 학교 진로 특강·진로체험, 과학중점행사, 진로독서 등 학교에서 한 진로 탐색 활동 중 의미 있었던 활동 2개를 골라 작성하세요.",
           fields: []
         },
         ...activityGroups("c", careerQs, "진로 탐색"),
         {
           title: "3. 진로 탐색 활동의 확장",
           fields: [{
-            key: "c_extend", label: "학교 활동 이외에 스스로 노력한 경험 (구체적인 활동 내용, 노력, 결과)", type: "textarea", rows: 4,
-            hint: "진로 관련 도서 읽기 및 독서 후 추가 탐구 · 학술논문, 전문 자료, 뉴스 등을 활용한 진로 정보 탐색 · 관심 분야의 사회적 쟁점이나 문제에 대한 조사 및 토론 · 관련 분야의 전문가 인터뷰, 체험, 견학 · 교과 학습 내용과 진로 분야를 연결한 탐구활동"
+            key: "c_extend", label: "스스로 더 탐구한 경험 (구체적인 활동 내용, 노력, 결과)", type: "textarea", rows: 4,
+            hint: "진로 관련 도서를 읽고 더 탐구한 내용 · 뉴스나 공개 자료로 진로 정보를 찾아본 경험 · 관심 분야의 사회적 쟁점 조사·토론 · 교과 수업 내용과 진로 분야를 연결한 탐구. 학교 밖에서 한 활동이라면 그것이 수업이나 학교 활동으로 어떻게 이어졌는지를 중심으로 쓰세요."
           }]
         }
       ]
     },
     {
       id: "b",
+      step: 2,
       title: "Ⅲ. 행동발달특기사항을 위한 학교생활 돌아보기",
       intro: "특별한 행사뿐 아니라 평소 학교생활에서 나타나는 태도와 행동, 친구 및 교사와의 관계, 책임감, 자기관리, 배려와 협력, 자신의 변화와 성장을 돌아보는 항목입니다. 실제 경험(구체적인 상황과 행동)을 중심으로 작성하세요.",
       groups: [{
@@ -113,6 +108,7 @@ function buildReportSchema() {
     },
     {
       id: "k",
+      step: 2,
       title: "Ⅳ. 2022 개정 교육과정 핵심역량과 자신의 학교생활",
       intro: "다음 6가지 핵심역량 중 자신의 학교생활에서 실제 행동으로 가장 잘 드러났다고 생각하는 역량을 2~3개 선택하고, 그 역량이 드러난 구체적인 경험과 행동을 작성하세요.",
       groups: [{
@@ -126,6 +122,7 @@ function buildReportSchema() {
     },
     {
       id: "r",
+      step: 2,
       title: "Ⅴ. 1학년 학교생활 종합 성찰",
       groups: [{
         title: "",
@@ -138,6 +135,7 @@ function buildReportSchema() {
     },
     {
       id: "f",
+      step: 2,
       title: "Ⅵ. 친구 칭찬하기",
       intro: "1년 동안 함께 생활하면서 본받고 싶거나 고마웠던 친구를 2~3명 소개하세요. 친구의 구체적인 행동을 관찰한 사례를 중심으로 작성하세요.",
       groups: [1, 2, 3].map(n => ({
@@ -152,9 +150,59 @@ function buildReportSchema() {
 }
 
 const REPORT_SCHEMA = buildReportSchema();
+
+// 2026 학교생활기록부 기재요령(고) 18~19쪽(작성 시 유의사항), 79~85쪽(창의적 체험활동)을 바탕으로 정리
+const REPORT_NOT_ALLOWED = [
+  "학교 밖 대회 참가 사실과 수상, 교외 기관·단체에서 받은 상 (표창장·감사장 포함)",
+  "공인어학시험(토익, HSK, 한자능력검정 등)·각종 인증시험 참여와 점수, 모의고사 성적",
+  "논문 투고·학회 발표, 책 출간, 특허 등 지식재산권 출원",
+  "어학연수·해외 봉사 등 해외 활동",
+  "부모님·친척의 직업이나 직장",
+  "장학생·장학금 관련 내용",
+  "특정 대학 이름, 기관·단체 이름, 회사·상호 이름, 강사 이름",
+  "자격증 이름과 취득 사실",
+  "학원·과외 등 사교육으로 한 활동, 학교장 승인 없이 학교 밖 기관에서 한 체험활동"
+];
+
+const REPORT_STEPS = [
+  {
+    title: "자율·자치활동",
+    short: "자율·자치",
+    allowed: [
+      "학급회의, 토의·토론, 관계 형성 및 소통 활동",
+      "학급 특색활동, 주제 탐구 활동",
+      "학급 임원, 학생자치회 활동, 1인 1역할 (맡은 역할과 기간을 정확히 쓰기)",
+      "학교가 계획하고 연 행사와 교육: 체육한마당·스포츠리그, 학교축제, 현장체험학습, 학교폭력 예방·생명존중·장애인식 개선·다문화 이해·환경·민주시민·안전교육 등",
+      "교육청 등 교육관련기관이 연 활동 중 학교장이 승인한 활동",
+      "자율·자치활동과 연계해 학교에서 한 봉사활동",
+      "학원·선생님 도움 없이 학교 안에서 스스로 주제를 정해 수행한 자율탐구활동 (소논문 제목·연구 주제·참여 인원 같은 실적은 학생부에 적을 수 없고, 탐구 과정에서 보여 준 노력과 성장 위주로 쓰기)"
+    ]
+  },
+  {
+    title: "진로활동",
+    short: "진로",
+    allowed: [
+      "진로 희망 분야 (아직 정하지 못했다면 '진로탐색 중'도 괜찮음)",
+      "진로검사·진로상담을 통해 알게 된 자신의 흥미와 적성",
+      "학교의 진로 프로그램: 진로 특강, 직업·학과 탐색, 진로체험, 진로연계교육 등",
+      "희망 진로와 관련해 학교 안에서 노력한 활동과 그 결과",
+      "진로활동에 참여하며 달라진 태도와 생각",
+      "진로 관련 독서·자료 탐색을 수업이나 학교 활동으로 이어 간 탐구"
+    ]
+  },
+  {
+    title: "행동특성 및 종합의견",
+    short: "행동특성",
+    allowed: [
+      "평소 학교생활에서 보인 태도와 행동 (특별한 행사가 아니어도 됨)",
+      "책임감, 자기관리, 배려와 협력, 의사소통, 문제 해결, 성장과 변화",
+      "실제 있었던 구체적인 상황과 그때 한 행동 중심으로 쓰기"
+    ]
+  }
+];
 const REPORT_FIELD_LIST = REPORT_SCHEMA.flatMap(s => s.groups.flatMap(g => g.fields));
 // 비어 있어도 제출 시 경고하지 않는 칸 (선택 항목)
-const REPORT_OPTIONAL_KEYS = new Set(REPORT_FIELD_LIST.filter(f => /^(a3|c3|f3)_/.test(f.key)).map(f => f.key));
+const REPORT_OPTIONAL_KEYS = new Set(REPORT_FIELD_LIST.filter(f => /^f3_/.test(f.key)).map(f => f.key));
 
 const reportState = {
   userId: null,
@@ -167,6 +215,7 @@ const reportState = {
   lastSavedAt: "",
   teacherList: [],
   teacherFilter: "전체",
+  step: 0,              // 학생 작성 화면의 현재 단계 (0 자율, 1 진로, 2 행동특성)
   pollTimer: null
 };
 
@@ -214,7 +263,7 @@ function clearReportLocalData() {
   clearTimeout(reportState.timer);
   clearInterval(reportState.pollTimer);
   Object.keys(localStorage).filter(k => k.startsWith(REPORT_LOCAL_PREFIX)).forEach(k => localStorage.removeItem(k));
-  Object.assign(reportState, { userId: null, mode: null, status: REPORT_STATUS_NONE, dirty: false, saving: false, savingPromise: null, lastSavedAt: "", teacherList: [] });
+  Object.assign(reportState, { userId: null, mode: null, status: REPORT_STATUS_NONE, dirty: false, saving: false, savingPromise: null, lastSavedAt: "", teacherList: [], step: 0 });
   const root = document.getElementById("report-root");
   if (root) root.innerHTML = "";
 }
@@ -272,7 +321,7 @@ function renderStudentReport(answers) {
       </div>
     </div>
 
-    <details class="mb-4 bg-white/80 rounded-2xl border border-pink-100 p-4 text-xs text-gray-700 leading-relaxed" ${locked ? "" : "open"}>
+    <details class="mb-4 bg-white/80 rounded-2xl border border-pink-100 p-4 text-xs text-gray-700 leading-relaxed" ${reportState.status === REPORT_STATUS_NONE ? "open" : ""}>
       <summary class="font-bold text-pink-700 cursor-pointer">📋 작성 목적 및 안내 (꼭 읽어 주세요)</summary>
       <p class="mt-2">이 보고서는 1년 동안의 학교생활을 돌아보며 자신이 어떤 경험을 했고, 그 과정에서 무엇을 생각하고 행동했으며, 어떻게 성장했는지를 정리하기 위한 자료입니다. 2022 개정 교육과정은 <b>포용성과 창의성을 갖춘 주도적인 사람</b>을 추구합니다.</p>
       <ol class="list-decimal pl-5 mt-2 space-y-0.5">
@@ -291,15 +340,24 @@ function renderStudentReport(answers) {
       <button id="btn-report-unsubmit" class="px-4 py-2 rounded-xl bg-white border border-emerald-300 text-emerald-800 text-xs font-bold hover:bg-emerald-100">✏️ 수정하기</button>
     </div>
 
-    <form id="report-form" class="space-y-5" onsubmit="return false;">
-      ${REPORT_SCHEMA.map(renderReportSection).join("")}
+    <div id="report-stepper" class="grid grid-cols-3 gap-2 mb-4"></div>
+
+    <form id="report-form" onsubmit="return false;">
+      ${REPORT_STEPS.map((step, i) => `
+        <div data-rstep="${i}" class="space-y-5 ${i === reportState.step ? "" : "hidden"}">
+          ${renderStepGuide(step, i)}
+          ${REPORT_SCHEMA.filter(s => s.step === i).map(renderReportSection).join("")}
+        </div>
+      `).join("")}
     </form>
 
     <div class="sticky bottom-2 mt-6 z-10">
       <div class="bg-white/95 backdrop-blur border-2 border-pink-200 rounded-2xl shadow-lg p-3 flex flex-col sm:flex-row items-center justify-between gap-2">
         <span id="report-progress" class="text-xs font-bold text-gray-600"></span>
         <div class="flex items-center gap-2">
+          <button id="btn-report-prev" type="button" class="px-4 py-2 rounded-xl bg-white border border-pink-200 hover:bg-pink-50 text-xs font-bold">◀ 이전</button>
           <button id="btn-report-save" type="button" class="px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-bold">💾 지금 저장</button>
+          <button id="btn-report-next" type="button" class="px-5 py-2 rounded-xl btn-purple text-xs font-bold shadow-md">다음 ▶</button>
           <button id="btn-report-submit" type="button" class="px-5 py-2 rounded-xl btn-pink text-xs font-bold shadow-md">📮 최종 제출하기</button>
         </div>
       </div>
@@ -341,10 +399,75 @@ function renderStudentReport(answers) {
   };
   document.getElementById("btn-report-submit").onclick = submitStudentReport;
   document.getElementById("btn-report-unsubmit").onclick = unsubmitStudentReport;
+  document.getElementById("btn-report-prev").onclick = () => goReportStep(reportState.step - 1);
+  document.getElementById("btn-report-next").onclick = () => goReportStep(reportState.step + 1);
 
   applyReportLock();
+  goReportStep(reportState.step, { noScroll: true });
   updateReportProgress();
   setReportIndicator(reportState.lastSavedAt ? "saved" : "idle");
+}
+
+// ── 단계(자율 → 진로 → 행동특성) 이동 ──
+function goReportStep(index, options = {}) {
+  const root = document.getElementById("report-root");
+  if (!root) return;
+  const step = Math.max(0, Math.min(REPORT_STEPS.length - 1, index));
+  reportState.step = step;
+  if (reportState.dirty) saveReportNow();
+
+  root.querySelectorAll("[data-rstep]").forEach(el => el.classList.toggle("hidden", Number(el.dataset.rstep) !== step));
+
+  const locked = reportState.status === REPORT_STATUS_DONE;
+  const last = step === REPORT_STEPS.length - 1;
+  document.getElementById("btn-report-prev").classList.toggle("invisible", step === 0);
+  document.getElementById("btn-report-next").classList.toggle("hidden", last);
+  document.getElementById("btn-report-submit").classList.toggle("hidden", !last || locked);
+
+  renderReportStepper();
+  if (!options.noScroll) {
+    const top = document.getElementById("report-stepper");
+    if (top) window.scrollTo({ top: top.getBoundingClientRect().top + window.scrollY - 12, behavior: "smooth" });
+  }
+}
+
+function renderReportStepper() {
+  const el = document.getElementById("report-stepper");
+  if (!el) return;
+  const answers = collectReportAnswers();
+  el.innerHTML = REPORT_STEPS.map((s, i) => {
+    const fields = REPORT_SCHEMA.filter(sec => sec.step === i).flatMap(sec => sec.groups.flatMap(g => g.fields));
+    const filled = fields.filter(f => String(answers[f.key] || "").trim()).length;
+    const active = i === reportState.step;
+    const done = filled === fields.length;
+    return `
+      <button type="button" data-rgo="${i}" class="p-2.5 rounded-2xl border-2 text-left transition ${active ? "border-pink-400 bg-pink-50 shadow-sm" : "border-gray-200 bg-white hover:bg-pink-50/50"}">
+        <div class="flex items-center gap-1.5">
+          <span class="w-5 h-5 shrink-0 rounded-full text-[11px] font-bold flex items-center justify-center ${active ? "bg-pink-500 text-white" : done ? "bg-emerald-500 text-white" : "bg-gray-200 text-gray-600"}">${done && !active ? "✓" : i + 1}</span>
+          <span class="text-xs font-bold ${active ? "text-pink-700" : "text-gray-700"}"><span class="hidden sm:inline">${s.title}</span><span class="sm:hidden">${s.short}</span></span>
+        </div>
+        <div class="text-[10px] text-gray-500 mt-1 pl-6">${filled}/${fields.length}칸</div>
+      </button>
+    `;
+  }).join("");
+  el.querySelectorAll("[data-rgo]").forEach(b => { b.onclick = () => goReportStep(Number(b.dataset.rgo)); });
+}
+
+function renderStepGuide(step, index) {
+  return `
+    <div class="rounded-3xl border border-blue-100 bg-blue-50/60 p-4 text-xs leading-relaxed space-y-3">
+      <h4 class="font-jua text-lg text-gray-800">STEP ${index + 1}. ${step.title}</h4>
+      <div>
+        <p class="font-bold text-emerald-700 mb-1">✅ 이런 활동을 쓸 수 있어요</p>
+        <ul class="list-disc pl-5 space-y-0.5 text-gray-700">${step.allowed.map(a => `<li>${a}</li>`).join("")}</ul>
+      </div>
+      <details>
+        <summary class="font-bold text-rose-600 cursor-pointer">🚫 학생부에 적을 수 없는 내용 (눌러서 보기)</summary>
+        <ul class="list-disc pl-5 mt-1 space-y-0.5 text-gray-600">${REPORT_NOT_ALLOWED.map(a => `<li>${a}</li>`).join("")}</ul>
+        <p class="mt-1 text-[11px] text-gray-500">학교 이름이나 학교를 알 수 있는 내용(학교 축제 이름 등)도 쓰지 않습니다. 출처: 2026 학교생활기록부 기재요령(고)</p>
+      </details>
+    </div>
+  `;
 }
 
 function renderReportSection(section) {
@@ -425,7 +548,7 @@ function applyReportLock() {
   });
   document.getElementById("report-locked-banner")?.classList.toggle("hidden", !locked);
   document.getElementById("btn-report-save")?.classList.toggle("hidden", locked);
-  document.getElementById("btn-report-submit")?.classList.toggle("hidden", locked);
+  document.getElementById("btn-report-submit")?.classList.toggle("hidden", locked || reportState.step !== REPORT_STEPS.length - 1);
 
   const badge = document.getElementById("report-status-badge");
   if (badge) badge.innerHTML = reportStatusBadge(reportState.status);
@@ -436,7 +559,8 @@ function updateReportProgress() {
   const filled = REPORT_FIELD_LIST.filter(f => String(answers[f.key] || "").trim()).length;
   const chars = Object.values(answers).join("").replace(/\s/g, "").length;
   const el = document.getElementById("report-progress");
-  if (el) el.textContent = `✍️ ${filled} / ${REPORT_FIELD_LIST.length}칸 작성 · 총 ${chars.toLocaleString()}자`;
+  if (el) el.textContent = `✍️ 전체 ${filled} / ${REPORT_FIELD_LIST.length}칸 · 총 ${chars.toLocaleString()}자`;
+  renderReportStepper();
 }
 
 function onReportChanged() {
