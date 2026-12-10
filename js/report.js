@@ -11,6 +11,7 @@ const REPORT_STATUS_DRAFT = "작성 중";
 const REPORT_STATUS_DONE = "제출 완료";
 const REPORT_AUTOSAVE_DELAY = 1500;
 const REPORT_LOCAL_PREFIX = "cwgh_report_backup_";
+const REPORT_DEADLINE = "12월 21일(월)";
 
 const REPORT_COMPETENCIES = [
   ["자기관리 역량", "자신의 삶과 진로를 스스로 설계하고 목표를 세워 실천한 경험"],
@@ -313,6 +314,7 @@ function renderStudentReport(answers) {
       <div>
         <span class="text-xs font-bold text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full">2026학년도 1학년</span>
         <h3 class="font-jua text-2xl md:text-3xl text-gray-800 mt-1">🌱 학교생활 성장 및 성찰 보고서</h3>
+        <p class="text-sm font-bold text-red-600 mt-1">⏰ 최종 제출 기한: ${REPORT_DEADLINE}까지</p>
         <p class="text-xs text-gray-500 mt-1">${escapeHtml(state.currentUser.id)} ${escapeHtml(state.currentUser.name)} · 쓰는 동안 자동으로 저장됩니다.</p>
       </div>
       <div class="flex flex-col items-start md:items-end gap-1">
@@ -758,6 +760,7 @@ function renderTeacherReportList() {
       <div>
         <span class="text-xs font-bold text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full">담임선생님 전용</span>
         <h3 class="font-jua text-2xl md:text-3xl text-gray-800 mt-1">🌱 성찰보고서 제출 현황</h3>
+        <p class="text-sm font-bold text-red-600 mt-1">⏰ 최종 제출 기한: ${REPORT_DEADLINE}까지</p>
         <p class="text-xs text-gray-500 mt-1">학생이 쓰는 내용은 구글 시트 '성찰보고서' 시트에 실시간으로 저장됩니다. · ${loadedAt} 기준 (30초마다 자동 새로고침)</p>
       </div>
       <button id="btn-report-refresh" class="px-4 py-2 rounded-xl bg-white border border-pink-200 hover:bg-pink-50 text-xs font-bold">🔄 새로고침</button>
