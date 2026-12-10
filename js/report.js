@@ -454,9 +454,18 @@ function renderReportStepper() {
 }
 
 function renderStepGuide(step, index) {
+  // 반장·부반장 등 임원 학생에게는 안내를 더 눈에 띄게
+  const roleName = String((state.currentUser && state.currentUser.userRoleName) || "");
+  const isOfficer = /반장|회장|임원/.test(roleName);
+  const officerNotice = index !== 0 ? "" : `
+      <div class="rounded-2xl border-2 ${isOfficer ? "border-amber-400 bg-amber-50" : "border-amber-200 bg-amber-50/60"} p-3">
+        <p class="font-bold text-amber-800">👑 학급 반장·부반장이나 학생자치회 임원을 맡았던 학생은 활동 1 또는 활동 2 중 하나에 반드시 그 임원 활동을 적어 주세요.</p>
+        ${isOfficer ? `<p class="mt-1 text-amber-900">현재 역할: <b>${escapeHtml(roleName)}</b> → 임원 활동을 꼭 하나 작성해 주세요.</p>` : ""}
+      </div>`;
   return `
     <div class="rounded-3xl border border-blue-100 bg-blue-50/60 p-4 text-xs leading-relaxed space-y-3">
       <h4 class="font-jua text-lg text-gray-800">STEP ${index + 1}. ${step.title}</h4>
+      ${officerNotice}
       <div>
         <p class="font-bold text-emerald-700 mb-1">✅ 이런 활동을 쓸 수 있어요</p>
         <ul class="list-disc pl-5 space-y-0.5 text-gray-700">${step.allowed.map(a => `<li>${a}</li>`).join("")}</ul>
