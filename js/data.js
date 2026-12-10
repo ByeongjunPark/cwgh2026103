@@ -111,5 +111,8 @@ async function callBackend(action, payload = {}) {
   if (data && data.result === "auth" && typeof handleSessionExpired === "function") {
     handleSessionExpired(data.error);
   }
+  if (data && data.result === "must_change" && typeof showForcedPasswordChange === "function") {
+    showForcedPasswordChange();
+  }
   return data || { result: "error", error: "알 수 없는 오류" };
 }

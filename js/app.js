@@ -71,7 +71,82 @@ function setLoggedIn(token, user) {
   state.currentUser = user;
   saveState(state);
   updateAuthStateUI(state);
+  if (user && user.mustChange) {
+    showForcedPasswordChange();
+    return;
+  }
   syncWithGoogleSheet();
+}
+
+// 🔐 임시 비밀번호로 로그인했을 때: 새 비밀번호를 정하기 전에는 닫을 수 없는 창
+function showForcedPasswordChange() {
+  if (document.getElementById("forced-pw-modal")) return;
+  const overlay = document.getElementById("sync-loading-overlay");
+  if (overlay) overlay.classList.add("hidden");
+
+  const modal = document.createElement("div");
+  modal.id = "forced-pw-modal";
+  modal.className = "fixed inset-0 z-[200] bg-white/95 backdrop-blur-md flex items-center justify-center p-4";
+  modal.innerHTML = `
+    <form class="w-full max-w-sm bg-white rounded-3xl shadow-2xl border-2 border-pink-200 p-6 space-y-3 text-left">
+      <h3 class="font-jua text-2xl text-gray-800 text-center">🔐 새 비밀번호 정하기</h3>
+      <p class="text-xs text-gray-600 text-center">선생님께 받은 임시 비밀번호로 로그인했어요.<br>나만 아는 새 비밀번호를 정해야 알림판을 쓸 수 있습니다.</p>
+      <div>
+        <label class="text-xs font-bold text-gray-700 block mb-1">임시 비밀번호 (쪽지에 적힌 것)</label>
+        <input type="password" id="forced-pw-old" required autocomplete="current-password" class="w-full px-4 py-2.5 text-sm rounded-xl border border-pink-200 focus:ring-2 focus:ring-pink-300 focus:outline-none">
+      </div>
+      <div>
+        <label class="text-xs font-bold text-gray-700 block mb-1">새 비밀번호 (6자 이상, 학번·쉬운 숫자 불가)</label>
+        <input type="password" id="forced-pw-new" required autocomplete="new-password" class="w-full px-4 py-2.5 text-sm rounded-xl border border-pink-200 focus:ring-2 focus:ring-pink-300 focus:outline-none">
+      </div>
+      <div>
+        <label class="text-xs font-bold text-gray-700 block mb-1">새 비밀번호 한 번 더</label>
+        <input type="password" id="forced-pw-new2" required autocomplete="new-password" class="w-full px-4 py-2.5 text-sm rounded-xl border border-pink-200 focus:ring-2 focus:ring-pink-300 focus:outline-none">
+      </div>
+      <p id="forced-pw-error" class="text-xs text-rose-500 font-bold text-center hidden"></p>
+      <button type="submit" class="w-full py-3 rounded-2xl btn-pink text-sm font-bold shadow-lg">✅ 새 비밀번호로 바꾸기</button>
+      <button type="button" id="forced-pw-logout" class="w-full py-2 text-xs text-gray-400 underline">로그아웃</button>
+    </form>
+  `;
+  document.body.appendChild(modal);
+
+  const form = modal.querySelector("form");
+  const errorEl = modal.querySelector("#forced-pw-error");
+  const showError = (msg) => { errorEl.textContent = "❌ " + msg; errorEl.classList.remove("hidden"); };
+
+  modal.querySelector("#forced-pw-logout").onclick = () => {
+    callBackend("logout");
+    modal.remove();
+    clearLoginState();
+  };
+
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    errorEl.classList.add("hidden");
+    const oldPassword = modal.querySelector("#forced-pw-old").value.trim();
+    const newPassword = modal.querySelector("#forced-pw-new").value.trim();
+    if (newPassword !== modal.querySelector("#forced-pw-new2").value.trim()) return showError("새 비밀번호가 서로 다릅니다.");
+    if (newPassword === oldPassword) return showError("임시 비밀번호와 다른 비밀번호로 정해 주세요.");
+
+    const btn = form.querySelector("button[type='submit']");
+    setButtonLoading(btn, true, "⏳ 바꾸는 중...");
+    try {
+      const res = await callBackend("change_password", { oldPassword, newPassword });
+      if (res.result === "success") {
+        modal.remove();
+        if (state.currentUser) state.currentUser.mustChange = false;
+        saveState(state);
+        alert("✅ 새 비밀번호로 바꿨습니다! 다음부터는 새 비밀번호로 로그인하세요.");
+        syncWithGoogleSheet();
+      } else if (res.result === "auth") {
+        modal.remove();
+      } else {
+        showError(res.error || "바꾸지 못했습니다.");
+      }
+    } finally {
+      setButtonLoading(btn, false);
+    }
+  };
 }
 
 function clearLoginState() {
