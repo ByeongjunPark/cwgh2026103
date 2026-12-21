@@ -86,7 +86,7 @@ function buildReportSchema() {
           title: "3. 진로 탐색 활동의 확장",
           fields: [{
             key: "c_extend", label: "스스로 더 탐구한 경험 (구체적인 활동 내용, 노력, 결과)", type: "textarea", rows: 4,
-            hint: "진로 관련 도서를 읽고 더 탐구한 내용 · 뉴스나 공개 자료로 진로 정보를 찾아본 경험 · 관심 분야의 사회적 쟁점 조사·토론 · 교과 수업 내용과 진로 분야를 연결한 탐구. 학교 밖에서 한 활동이라면 그것이 수업이나 학교 활동으로 어떻게 이어졌는지를 중심으로 쓰세요."
+            hint: "진로 관련 도서를 읽고 더 탐구한 내용 · 뉴스나 공개 자료로 진로 정보를 찾아본 경험 · 관심 분야의 사회적 쟁점 조사·토론 · 교과 수업 내용과 진로 분야를 연결한 탐구. 학교 밖에서 한 활동이라면 그것이 수업이나 학교 활동으로 어떻게 이어졌는지를 중심으로 쓰세요. ※ 진로 시간에 한 활동 말고 따로 탐색한 활동이 없다면 마침표( . )만 찍어 두세요."
           }]
         }
       ]
@@ -459,6 +459,10 @@ function renderStepGuide(step, index) {
   // 반장·부반장 등 임원 학생에게는 안내를 더 눈에 띄게
   const roleName = String((state.currentUser && state.currentUser.userRoleName) || "");
   const isOfficer = /반장|회장|임원/.test(roleName);
+  const careerNotice = index !== 1 ? "" : `
+      <div class="rounded-2xl border-2 border-sky-300 bg-sky-50 p-3">
+        <p class="font-bold text-sky-800">📌 '3. 진로 탐색 활동의 확장'은 진로 시간에 한 활동 말고 따로 탐색한 활동이 없다면 마침표( . )만 찍어 두세요.</p>
+      </div>`;
   const officerNotice = index !== 0 ? "" : `
       <div class="rounded-2xl border-2 ${isOfficer ? "border-amber-400 bg-amber-50" : "border-amber-200 bg-amber-50/60"} p-3">
         <p class="font-bold text-amber-800">👑 학급 반장·부반장이나 학생자치회 임원을 맡았던 학생은 활동 1 또는 활동 2 중 하나에 반드시 그 임원 활동을 적어 주세요.</p>
@@ -468,6 +472,7 @@ function renderStepGuide(step, index) {
     <div class="rounded-3xl border border-blue-100 bg-blue-50/60 p-4 text-xs leading-relaxed space-y-3">
       <h4 class="font-jua text-lg text-gray-800">STEP ${index + 1}. ${step.title}</h4>
       ${officerNotice}
+      ${careerNotice}
       <div>
         <p class="font-bold text-emerald-700 mb-1">✅ 이런 활동을 쓸 수 있어요</p>
         <ul class="list-disc pl-5 space-y-0.5 text-gray-700">${step.allowed.map(a => `<li>${a}</li>`).join("")}</ul>
